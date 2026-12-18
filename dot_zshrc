@@ -1,9 +1,5 @@
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
-# ox-cli command line tool for ORM projects
-export OX_CLI_PATH=~/code/ox-cli
-alias ox='just --justfile "$OX_CLI_PATH/justfile"'
-
 alias ls="eza -lhgbH --git"
 alias la="eza -lahgbH --git"
 
@@ -46,17 +42,23 @@ export FZF_DEFAULT_COMMAND="rg --files"
 
 export PATH="/usr/local/heroku/bin:$PATH"
 # Because Python :/
-export PATH="/usr/local/opt/python@3.10/libexec/bin:$PATH"
-. "$HOME/.local/bin/env"
+#export PATH="/usr/local/opt/python@3.10/libexec/bin:$PATH"
+#. "$HOME/.local/bin/env"
 
 # Start up Starship prompt customization
 eval "$(starship init zsh)"
 
 # Autocomplete
-eval "$(brew shellenv)"
-fpath=($HOMEBREW_PREFIX/share/zsh/site-functions $fpath)
-autoload -Uz compinit && compinit
-eval "$(just --completions zsh)"
+# Autocomplete (brew shellenv already ran at the top)
+fpath=($HOMEBREW_PREFIX/share/zsh/site-functions ~/.zfunc $fpath)
+autoload -Uz compinit
+# Do the full security check at most once a day; otherwise use the cached dump
+if [[ -n ~/.zcompdump(#qN.mh+24) ]]; then
+  compinit
+else
+  compinit -C
+fi
+zstyle ':completion:*' menu select
 
 # fzf
 source <(fzf --zsh)
@@ -66,7 +68,7 @@ export MISE_ENV_FILE=".env"
 eval "$(mise activate zsh)"
 
 # Added by LM Studio CLI (lms)
-export PATH="$PATH:/Users/asumner/.lmstudio/bin"
+#export PATH="$PATH:/Users/asumner/.lmstudio/bin"
 # End of LM Studio CLI section
 
 # Machine-local secrets (not tracked by chezmoi/git)
@@ -76,4 +78,8 @@ export PATH="$PATH:/Users/asumner/.lmstudio/bin"
 export PATH=/Users/asumner/.opencode/bin:$PATH
 
 # Hermes Agent — ensure ~/.local/bin is on PATH
-export PATH="$HOME/.local/bin:$PATH"
+#export PATH="$HOME/.local/bin:$PATH"
+
+#fpath+=~/.zfunc; autoload -Uz compinit; compinit
+
+zstyle ':completion:*' menu select
