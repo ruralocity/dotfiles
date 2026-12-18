@@ -6,8 +6,6 @@ cask "docker"
 cask "1password-cli"
 
 # Development tools
-cask "visual-studio-code"
-cask "devtoys"
 cask "font-sauce-code-pro-nerd-font"
 cask "google-cloud-sdk"
 cask "zed"
